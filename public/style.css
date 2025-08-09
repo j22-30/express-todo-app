@@ -1,0 +1,164 @@
+/* ベースはBootstrapを使うのでシンプルに */
+
+/* ページ全体の背景とフォント */
+body {
+  background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ナビバー */
+.navbar {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* コンテナ */
+.container {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 16px 24px rgba(0, 0, 0, 0.15);
+  margin-bottom: 2rem;
+  flex-grow: 1;
+}
+
+/* タスク追加フォーム */
+.form-add input[type="text"],
+.form-add input[type="date"] {
+  border-radius: 8px;
+  border: 2px solid #74ebd5;
+  transition: border-color 0.3s ease;
+}
+
+.form-add input[type="text"]:focus,
+.form-add input[type="date"]:focus {
+  border-color: #ACB6E5;
+  outline: none;
+  box-shadow: 0 0 6px #ACB6E5;
+}
+
+.form-add button {
+  border-radius: 8px;
+  padding: 0 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 12px rgba(116, 235, 213, 0.7);
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.form-add button:hover {
+  background-color: #63c2c7;
+  box-shadow: 0 6px 20px rgba(99, 194, 199, 0.9);
+}
+
+/* タスク一覧 */
+.list-group-item {
+  border-radius: 10px;
+  margin-bottom: 0.8rem;
+  padding: 1rem 1.5rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+.list-group-item:hover {
+  background-color: #e6f7f7;
+  transform: translateX(8px);
+}
+
+/* 完了タスク */
+.list-group-item.list-group-item-success {
+  background: linear-gradient(135deg, #b0f2d7 0%, #7adba9 100%);
+  color: #1f3d26;
+  text-decoration: line-through;
+  box-shadow: 0 4px 12px rgba(122, 219, 169, 0.8);
+}
+
+/* 期限切れタスク */
+.list-group-item.list-group-item-danger {
+  background: linear-gradient(135deg, #ffb6b6 0%, #ff6363 100%);
+  color: #500000;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(255, 99, 99, 0.8);
+}
+
+/* チェックボックス */
+input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 1px rgba(0,0,0,0.2));
+}
+
+/* 削除ボタン */
+.btn-danger {
+  border-radius: 12px;
+  padding: 0.3rem 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(255, 99, 99, 0.7);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-danger:hover {
+  background-color: #b23a3a;
+  box-shadow: 0 6px 20px rgba(178, 58, 58, 0.9);
+}
+
+/* 期限表示 */
+.text-muted.me-3 {
+  font-weight: 600;
+  font-style: italic;
+  user-select: none;
+}
+
+/* ダークモードも使うなら（前に教えたものと併用してください） */
+body.dark-mode {
+  background: linear-gradient(135deg, #121212 0%, #2c3e50 100%);
+  color: #e0e0e0;
+}
+
+body.dark-mode .container {
+  background-color: #1e1e1e;
+  box-shadow: 0 0 15px #0f4c75;
+}
+
+body.dark-mode .list-group-item {
+  background-color: #2c3e50;
+  box-shadow: none;
+}
+
+body.dark-mode .list-group-item.list-group-item-success {
+  background: linear-gradient(135deg, #226644 0%, #118833 100%);
+  color: #cceedd;
+  text-decoration: line-through;
+}
+
+body.dark-mode .list-group-item.list-group-item-danger {
+  background: linear-gradient(135deg, #992222 0%, #bb4444 100%);
+  color: #ffeeee;
+  font-weight: 700;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 480px) {
+  .container {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .form-add {
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+  }
+  
+  .form-add input,
+  .form-add button {
+    width: 100% !important;
+  }
+}
